@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Server, BrainCircuit, Handshake } from "lucide-react";
+import { ArrowRight, Server, BrainCircuit, Handshake, Briefcase, Lightbulb, GraduationCap } from "lucide-react";
 import { site } from "@/data/site";
 import { artifacts } from "@/data/artifacts";
 import { ArtifactCard } from "@/components/ArtifactCard";
 import { Reveal, SectionHeading } from "@/components/Reveal";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,6 +26,27 @@ const values = [
   { icon: Server, title: "Enterprise Systems Expertise", text: "10 years implementing SAP solutions for global clients." },
   { icon: BrainCircuit, title: "Data & AI Skills", text: "Analytics, data governance, ML/DL concepts and generative AI tools." },
   { icon: Handshake, title: "Business-to-Tech Translator", text: "Turning stakeholder needs into working, user-friendly solutions." },
+];
+
+const audiences = [
+  {
+    icon: Briefcase,
+    title: "Hiring Managers and Recruiters",
+    primary: true,
+    text: "For SAP, HR technology and ERP teams moving into analytics and AI. You'll find someone who spent 10 years inside enterprise processes and data, and who can now build AI tools like the GymFuel chatbot and explain models like neural networks in plain language.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Business and HR Leaders Exploring AI",
+    primary: false,
+    text: "For managers deciding where AI fits in their teams. The artifacts use real cases, such as Outback Steakhouse's AI camera pilot and the MASAI breast cancer screening trial, to show how these models work in practice without needing a technical background.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Students and Career Changers",
+    primary: false,
+    text: "For classmates, people returning to school, and anyone moving into AI from another field. I came back after a 12-year gap, and each artifact walks through how I made it, so you can reuse the approach and sources in your own projects.",
+  },
 ];
 
 function Hero() {
@@ -99,11 +121,35 @@ function Value() {
   );
 }
 
-function Featured() {
-  const featured = artifacts.filter((a) => a.featured).slice(0, 3);
+function Audience() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20">
       <Reveal>
+        <SectionHeading eyebrow="Audience" title="Who This Portfolio Is For" intro="My main audience is hiring managers and recruiters for enterprise systems teams that are adding data and AI to their work. I also built this site as a resource for two other groups, so every artifact includes its objective, process, tools and references, not just the final result." />
+        <div className="grid gap-6 md:grid-cols-3">
+          {audiences.map(({ icon: Icon, title, text, primary }) => (
+            <div key={title} className={cn("card-lift rounded-2xl border bg-card p-7", primary ? "border-accent-strong/40" : "border-border")}>
+              <div className="mb-5 flex items-start justify-between gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent-strong">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </div>
+                {primary && <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-strong">Primary audience</span>}
+              </div>
+              <h3 className="text-lg font-semibold text-primary">{title}</h3>
+              <p className="mt-2 text-muted-foreground">{text}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+function Featured() {
+  const featured = artifacts.filter((a) => a.featured).slice(0, 3);
+  return (
+    <section className="bg-muted py-20">
+      <Reveal className="mx-auto max-w-6xl px-5">
         <SectionHeading eyebrow="Work" title="Featured Artifacts" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((a) => <ArtifactCard key={a.slug} artifact={a} cta="View Artifact" />)}
@@ -124,6 +170,7 @@ function Home() {
       <Hero />
       <About />
       <Value />
+      <Audience />
       <Featured />
     </>
   );
