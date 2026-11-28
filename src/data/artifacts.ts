@@ -67,6 +67,7 @@ export const artifacts: Artifact[] = [
       url: `${import.meta.env.BASE_URL}files/ai-ml-timeline.pdf`,
       embed: true,
     },
+    featured: true,
   },
   {
     slug: "gymfuel-planner",
@@ -152,6 +153,7 @@ export const artifacts: Artifact[] = [
       url: `${import.meta.env.BASE_URL}videos/ml-vs-dl-healthcare.mp4`,
       embed: true,
     },
+    featured: true,
   },
   {
     slug: "restaurant-camera-neural-network",
@@ -198,6 +200,7 @@ export const artifacts: Artifact[] = [
       embed: true,
       height: 760,
     },
+    featured: true,
   },
 ];
 
