@@ -16,12 +16,58 @@ export type Artifact = {
   valueProposition: string;
   uniqueValue: string;
   relevance: string;
+  /** APA references. Wrap italic parts in *asterisks*; URLs become links. */
+  references?: string[];
   /** Link to PDF, slides or live site. Use embed: true to show it inline. */
   link?: { label: string; url: string; embed?: boolean; height?: number };
   featured?: boolean;
 };
 
 export const artifacts: Artifact[] = [
+  {
+    slug: "ai-ml-timeline",
+    title: "A Timeline of AI and Machine Learning (1939 to 2024)",
+    tag: "AIML-500-01N1Z - AI Timeline",
+    summary:
+      "A visual timeline of AI history, from Turing's codebreaking to ChatGPT, covering the key milestones, the two AI winters and the rise of deep learning, cloud and generative AI.",
+    image: `${import.meta.env.BASE_URL}images/ai-ml-timeline-cover.webp`,
+    introduction:
+      "This artifact is a visual timeline I made to understand how artificial intelligence got to where it is today. It starts with Alan Turing's codebreaking work in 1939 and ends with ChatGPT and the current AI race in 2024.",
+    description:
+      "The timeline is split into clear eras: the foundations (1939 to 1971), the two AI winters, the return of neural networks once data and hardware caught up (1980 to 2012), and the cloud and generative AI era (2014 to 2024). Each stop names the people and companies behind it, like Turing, Hinton, Fei-Fei Li, IBM, Google, DeepMind, OpenAI, Microsoft and NVIDIA. It ends with three things I learned while building it.",
+    objective:
+      "See the history of AI as one connected story, understand why progress stalled during the AI winters and what brought it back, and present all of it in a format anyone can follow in a few minutes.",
+    process: [
+      "Went through the course sources: the IEEE Computer Society article, Our World in Data, a DataCamp piece on AI winters and a YouTube history of AI.",
+      "Picked the milestones that mattered most and noted the people and companies behind each one.",
+      "Looked into the causes and impact of the two AI winters, such as the 1973 Lighthill Report and the collapse of the Lisp machine market.",
+      "Grouped the events into eras and built simple, readable slides in PowerPoint.",
+      "Added my own takeaways and APA references, then shared it in the class discussion.",
+    ],
+    tools: [
+      "Microsoft PowerPoint",
+      "Research & Source Analysis",
+      "Data Storytelling",
+      "APA Citation",
+    ],
+    valueProposition:
+      "It turns about 85 years of AI history into a short, visual story, so someone new to AI can quickly see how we got from rule-based systems to tools like ChatGPT.",
+    uniqueValue:
+      "It goes beyond listing dates. It explains why things happened: why the AI winters hit, why backpropagation from 1986 only took off after big data and GPUs arrived, and how AI shifted from predicting things to generating new content.",
+    relevance:
+      "Knowing this history helps me look at new AI trends with context instead of hype, including the difference between today's narrow AI and AGI. It also shows I can research a complex topic, organize it and explain it visually, which is a core skill in data and AI work.",
+    references: [
+      "Bhat, A. K. (2025, March 11). *The evolution of AI: From foundations to future prospects*. IEEE Computer Society. https://www.computer.org/publications/tech-news/research/evolution-of-ai",
+      "Chugani, V. (2025, November 3). *AI winter: Understanding the cycles of AI development*. DataCamp. https://www.datacamp.com/blog/ai-winter",
+      "Putchuon - \"Put You On.\" (2024, May 30). *The entire history of artificial intelligence (Last 100 years)* [Video]. YouTube. https://www.youtube.com/watch?v=mSd9nmPM7Vg",
+      "Roser, M. (2022, December 6). *The brief history of artificial intelligence: The world has changed fast, what might be next?* Our World in Data. https://ourworldindata.org/brief-history-of-ai",
+    ],
+    link: {
+      label: "View the AI timeline",
+      url: `${import.meta.env.BASE_URL}files/ai-ml-timeline.pdf`,
+      embed: true,
+    },
+  },
   {
     slug: "gymfuel-planner",
     title: "GymFuel Planner – AI Meal & Grocery Chatbot",
@@ -58,44 +104,6 @@ export const artifacts: Artifact[] = [
     featured: true,
   },
   {
-    slug: "ai-ml-timeline",
-    title: "A Timeline of AI and Machine Learning (1939 to 2024)",
-    tag: "AIML-500-01N1Z - AI Timeline",
-    summary:
-      "A visual timeline of AI history, from Turing's codebreaking to ChatGPT, covering the key milestones, the two AI winters and the rise of deep learning, cloud and generative AI.",
-    image: `${import.meta.env.BASE_URL}images/ai-ml-timeline-cover.webp`,
-    introduction:
-      "This artifact is a visual timeline I made to understand how artificial intelligence got to where it is today. It starts with Alan Turing's codebreaking work in 1939 and ends with ChatGPT and the current AI race in 2024.",
-    description:
-      "The timeline is split into clear eras: the foundations (1939 to 1971), the two AI winters, the return of neural networks once data and hardware caught up (1980 to 2012), and the cloud and generative AI era (2014 to 2024). Each stop names the people and companies behind it, like Turing, Hinton, Fei-Fei Li, IBM, Google, DeepMind, OpenAI, Microsoft and NVIDIA. It ends with three things I learned while building it.",
-    objective:
-      "See the history of AI as one connected story, understand why progress stalled during the AI winters and what brought it back, and present all of it in a format anyone can follow in a few minutes.",
-    process: [
-      "Went through the course sources: the IEEE Computer Society article, Our World in Data, a DataCamp piece on AI winters and a YouTube history of AI.",
-      "Picked the milestones that mattered most and noted the people and companies behind each one.",
-      "Looked into the causes and impact of the two AI winters, such as the 1973 Lighthill Report and the collapse of the Lisp machine market.",
-      "Grouped the events into eras and built simple, readable slides in PowerPoint.",
-      "Added my own takeaways and APA references, then shared it in the class discussion.",
-    ],
-    tools: [
-      "Microsoft PowerPoint",
-      "Research & Source Analysis",
-      "Data Storytelling",
-      "APA Citation",
-    ],
-    valueProposition:
-      "It turns about 85 years of AI history into a short, visual story, so someone new to AI can quickly see how we got from rule-based systems to tools like ChatGPT.",
-    uniqueValue:
-      "It goes beyond listing dates. It explains why things happened: why the AI winters hit, why backpropagation from 1986 only took off after big data and GPUs arrived, and how AI shifted from predicting things to generating new content.",
-    relevance:
-      "Knowing this history helps me look at new AI trends with context instead of hype, including the difference between today's narrow AI and AGI. It also shows I can research a complex topic, organize it and explain it visually, which is a core skill in data and AI work.",
-    link: {
-      label: "View the AI timeline",
-      url: `${import.meta.env.BASE_URL}files/ai-ml-timeline.pdf`,
-      embed: true,
-    },
-  },
-  {
     slug: "ml-vs-dl-healthcare",
     title: "Machine Learning vs Deep Learning in Healthcare",
     tag: "AIML-500-01N1Z - ML vs DL",
@@ -128,6 +136,17 @@ export const artifacts: Artifact[] = [
       "It does not just define the terms. It puts ML and DL side by side on the same medical problem and then shows a deep learning model working in a real randomized trial, so the viewer sees why the difference matters.",
     relevance:
       "Healthcare is one of the areas where AI has the most at stake, so being able to explain what a model does, what evidence supports it and where a human still has to decide is an important skill for any AI or data role. This artifact also shows I can take technical content and adapt it for a different audience and format.",
+    references: [
+      "Gommers, J., Hernström, V., Josefsson, V., Sartor, H., Schmidt, D., Hjelmgren, A., Larsson, A.-M., Hofvind, S., Andersson, I., Rosso, A., Hagberg, O., & Lång, K. (2026). Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study: A randomised, controlled, non-inferiority, single-blinded, population-based, screening-accuracy trial. *The Lancet, 407*(10527), 505–514. https://doi.org/10.1016/S0140-6736(25)02464-X",
+      "Gulshan, V., Peng, L., Coram, M., Stumpe, M. C., Wu, D., Narayanaswamy, A., Venugopalan, S., Widner, K., Madams, T., Cuadros, J., Kim, R., Raman, R., Nelson, P. C., Mega, J. L., & Webster, D. R. (2016). Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs. *JAMA, 316*(22), 2402–2410. https://doi.org/10.1001/jama.2016.17216",
+      "Hernström, V., Josefsson, V., Sartor, H., Schmidt, D., Larsson, A.-M., Hofvind, S., Andersson, I., Rosso, A., Hagberg, O., & Lång, K. (2025). Screening performance and characteristics of breast cancer detected in the Mammography Screening with Artificial Intelligence trial (MASAI): A randomised, controlled, parallel-group, non-inferiority, single-blinded, screening accuracy study. *The Lancet Digital Health, 7*(3), e175–e183. https://doi.org/10.1016/S2589-7500(24)00267-X",
+      "Kelly, C. J., Karthikesalingam, A., Suleyman, M., Corrado, G., & King, D. (2019). Key challenges for delivering clinical impact with artificial intelligence. *BMC Medicine, 17*, Article 195. https://doi.org/10.1186/s12916-019-1426-2",
+      "Lund University. (2026, January 30). *AI support in breast cancer screening: Fewer missed cancer cases*. https://www.lunduniversity.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases",
+      "MedlinePlus Genetics. (n.d.). *What is precision medicine?* National Library of Medicine. https://medlineplus.gov/genetics/understanding/precisionmedicine/definition/",
+      "National Cancer Institute. (n.d.). *Cancer genomics overview*. https://www.cancer.gov/ccg/research/cancer-genomics-overview",
+      "World Health Organization. (2021). *Ethics and governance of artificial intelligence for health: WHO guidance*. https://www.who.int/publications/i/item/9789240029200",
+      "Yao, X., Rushlow, D. R., Inselman, J. W., McCoy, R. G., Thacher, T. D., Behnken, E. M., Bernard, M. E., Rosas, S. L., Akfaly, A., Misra, A., Molling, P. E., Krien, J. S., Foss, R. M., Barry, B. A., Siontis, K. C., Kapa, S., Pellikka, P. A., Lopez-Jimenez, F., Attia, Z. I., . . . Noseworthy, P. A. (2021). Artificial intelligence–enabled electrocardiograms for identification of patients with low ejection fraction: A pragmatic, randomized clinical trial. *Nature Medicine, 27*(5), 815–819. https://doi.org/10.1038/s41591-021-01335-4",
+    ],
     link: {
       label: "Watch the video",
       url: `${import.meta.env.BASE_URL}videos/ml-vs-dl-healthcare.mp4`,
@@ -167,6 +186,12 @@ export const artifacts: Artifact[] = [
       "Viewers do not just read about backpropagation. They watch the model make a mistake, correct it themselves, and see the weights and the prediction change. It also stays honest about the downside of the same cameras watching employees.",
     relevance:
       "Computer vision is moving into everyday businesses like restaurants and retail. Being able to explain how these models work, where they go wrong and how they should be used responsibly with staff is the kind of judgment AI and data roles need.",
+    references: [
+      "Naomi, O. (2025, June 22). *How restaurants are building invisible support teams with AI chatbots and smart cameras*. Restaurant Technology News. https://restauranttechnologynews.com",
+      "Presto. (n.d.). *Presto launches Presto Vision, the first comprehensive computer vision product for restaurants* [Press release]. https://presto.com",
+      "The Takeout. (n.d.). *Deeply unsettling startup installs cameras to scrutinize drive-thru workers*. https://thetakeout.com",
+      "Vina, A. (n.d.). *Streamlining operations using Vision AI in restaurants*. Ultralytics. https://ultralytics.com",
+    ],
     link: {
       label: "Open the interactive explainer",
       url: `${import.meta.env.BASE_URL}files/restaurant-camera-explainer.html`,
