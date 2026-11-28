@@ -41,6 +41,25 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
+// Renders *italic* parts and turns URLs into links (used for APA references).
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\*[^*]+\*|https?:\/\/\S+)/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) return <em key={i}>{part.slice(1, -1)}</em>;
+        if (/^https?:\/\//.test(part))
+          return (
+            <a key={i} href={part} target="_blank" rel="noreferrer" className="break-all text-accent-strong underline">
+              {part}
+            </a>
+          );
+        return part;
+      })}
+    </>
+  );
+}
+
 function ArtifactDetail() {
   const { artifact: a } = Route.useLoaderData();
   return (
@@ -84,6 +103,17 @@ function ArtifactDetail() {
                 {a.link.label} <ExternalLink className="h-4 w-4" />
               </a>
             )}
+          </Block>
+        )}
+        {a.references && a.references.length > 0 && (
+          <Block title="References">
+            <ul className="space-y-3">
+              {a.references.map((r) => (
+                <li key={r} className="pl-8 -indent-8 break-words">
+                  <RichText text={r} />
+                </li>
+              ))}
+            </ul>
           </Block>
         )}
       </div>
