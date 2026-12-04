@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Users, Sparkles, User, Lightbulb } from "lucide-react";
 import { getArtifact } from "@/data/artifacts";
 import { ArtifactThumb } from "@/components/ArtifactCard";
 
@@ -60,6 +60,20 @@ function RichText({ text }: { text: string }) {
   );
 }
 
+function GlanceItem({ icon: Icon, label, children }: { icon: typeof Users; label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-3">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-strong">
+        <Icon className="h-5 w-5" aria-hidden />
+      </div>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong">{label}</p>
+        <div className="mt-0.5 text-sm leading-relaxed text-primary">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 function ArtifactDetail() {
   const { artifact: a } = Route.useLoaderData();
   return (
@@ -72,13 +86,59 @@ function ArtifactDetail() {
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-primary sm:text-4xl">{a.title}</h1>
         <div className="mt-8 aspect-[16/7] overflow-hidden rounded-2xl"><ArtifactThumb artifact={a} /></div>
       </div>
-      <div className="mt-10 grid gap-6">
+
+      <section aria-label="At a glance" className="mt-8 rounded-2xl border border-accent-strong/30 bg-muted p-6">
+        <h2 className="mb-4 text-lg font-semibold text-primary">At a Glance</h2>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <GlanceItem icon={Users} label="Who it's for">{a.audience}</GlanceItem>
+          <GlanceItem icon={User} label="My contribution">{a.myRole}</GlanceItem>
+          <GlanceItem icon={Sparkles} label="Skills it shows">
+            <ul className="mt-1 flex flex-wrap gap-1.5">
+              {a.skills.map((s) => <li key={s} className="rounded-full border border-border bg-card px-2.5 py-0.5 text-xs font-medium">{s}</li>)}
+            </ul>
+          </GlanceItem>
+          <GlanceItem icon={Lightbulb} label="Lesson learned">{a.lessonLearned}</GlanceItem>
+        </div>
+      </section>
+
+      <div className="mt-6 grid gap-6">
         <Block title="Introduction"><p>{a.introduction}</p></Block>
         <Block title="Description"><p>{a.description}</p></Block>
         <Block title="Objective"><p>{a.objective}</p></Block>
         <Block title="Process">
           <ol className="list-decimal space-y-1 pl-5">{a.process.map((p) => <li key={p}>{p}</li>)}</ol>
         </Block>
+        {a.table && (
+          <Block title={a.table.title}>
+            {a.table.intro && <p className="mb-4">{a.table.intro}</p>}
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr>{a.table.columns.map((c) => <th key={c} className="border-b-2 border-border px-3 py-2 font-semibold text-primary">{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {a.table.rows.map((r, i) => (
+                    <tr key={i} className="align-top">
+                      {r.map((cell, j) => <td key={j} className="border-b border-border px-3 py-2">{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Block>
+        )}
+        {a.screenshots && a.screenshots.length > 0 && (
+          <Block title="Screenshots">
+            <div className="grid gap-5">
+              {a.screenshots.map((s) => (
+                <figure key={s.src}>
+                  <img src={s.src} alt={s.caption} loading="lazy" className="w-full rounded-lg border border-border" />
+                  <figcaption className="mt-2 text-sm">{s.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </Block>
+        )}
         <Block title="Tools and Technologies Used">
           <ul className="flex flex-wrap gap-2">
             {a.tools.map((t) => <li key={t} className="rounded-full bg-muted px-3 py-1 text-sm font-medium text-primary">{t}</li>)}

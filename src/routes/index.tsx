@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Server, BrainCircuit, Handshake, Briefcase, Lightbulb, GraduationCap } from "lucide-react";
+import { ArrowRight, Server, BrainCircuit, Handshake, Briefcase, Lightbulb, GraduationCap, Linkedin, FileDown } from "lucide-react";
 import { site } from "@/data/site";
 import { artifacts } from "@/data/artifacts";
 import { ArtifactCard } from "@/components/ArtifactCard";
@@ -20,12 +20,12 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const skills = ["SAP SuccessFactors EC", "HR Data Migration", "Business Process Design", "Data Analytics", "Data Governance", "Machine Learning", "Generative AI", "Prompt Engineering", "Stakeholder Management"];
+const skills = ["SAP SuccessFactors EC", "HR Data Migration", "Business Process Design", "Data Analytics", "Data Governance", "Machine Learning", "Generative AI", "Prompt Engineering", "AI Testing", "Stakeholder Management"];
 
 const values = [
-  { icon: Server, title: "Enterprise Systems Expertise", text: "10 years implementing SAP solutions for global clients." },
-  { icon: BrainCircuit, title: "Data & AI Skills", text: "Analytics, data governance, ML/DL concepts and generative AI tools." },
-  { icon: Handshake, title: "Business-to-Tech Translator", text: "Turning stakeholder needs into working, user-friendly solutions." },
+  { icon: Server, title: "Enterprise Systems Expertise", text: "10 years implementing SAP SuccessFactors Employee Central for global clients." },
+  { icon: BrainCircuit, title: "Data & AI Skills", text: "Analytics, data governance, ML/DL concepts, and building and testing generative AI tools." },
+  { icon: Handshake, title: "Business-to-Tech Translator", text: "Turning stakeholder needs into working solutions, and explaining how AI works to the people who will use it." },
 ];
 
 const audiences = [
@@ -33,13 +33,13 @@ const audiences = [
     icon: Briefcase,
     title: "Hiring Managers and Recruiters",
     primary: true,
-    text: "For SAP, HR technology and ERP teams moving into analytics and AI. You'll find someone who spent 10 years inside enterprise processes and data, and who can now build AI tools like the GymFuel chatbot and explain models like neural networks in plain language.",
+    text: "For SAP, HR technology and ERP teams moving into analytics and AI. Start with the AI at Work Brief, which looks at the SAP SuccessFactors and UKG AI agents released in 2026, then see the GymFuel chatbot for how I build and test an AI assistant.",
   },
   {
     icon: Lightbulb,
     title: "Business and HR Leaders Exploring AI",
     primary: false,
-    text: "For managers deciding where AI fits in their teams. The artifacts use real cases, such as Outback Steakhouse's AI camera pilot and the MASAI breast cancer screening trial, to show how these models work in practice without needing a technical background.",
+    text: "For managers deciding where AI fits in their teams. The artifacts use real cases, such as AI payroll checks, Outback Steakhouse's AI camera pilot and the MASAI breast cancer screening trial, to show how these models work and where a person still has to decide.",
   },
   {
     icon: GraduationCap,
@@ -58,10 +58,19 @@ function Hero() {
         <div className="animate-fade-up">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{site.name}</h1>
           <p className="mt-5 max-w-xl text-lg opacity-85 sm:text-xl">{site.tagline}</p>
+          <p className="mt-4 max-w-xl border-l-4 border-accent pl-4 text-base leading-relaxed opacity-95">{site.valueProposition}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/artifacts" className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5">
               View My Artifacts <ArrowRight className="h-4 w-4" />
             </Link>
+            <a href={site.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3 font-semibold transition-colors hover:bg-primary-foreground/10">
+              <Linkedin className="h-4 w-4" /> LinkedIn
+            </a>
+            {site.resumeUrl && (
+              <a href={site.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3 font-semibold transition-colors hover:bg-primary-foreground/10">
+                <FileDown className="h-4 w-4" /> Download CV
+              </a>
+            )}
             <Link to="/contact" className="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3 font-semibold transition-colors hover:bg-primary-foreground/10">
               Get in Touch <ArrowRight className="h-4 w-4" />
             </Link>

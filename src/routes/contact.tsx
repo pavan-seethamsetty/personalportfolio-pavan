@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Phone, Mail, Send } from "lucide-react";
+import { Phone, Mail, Send, Linkedin, FileDown } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { site } from "@/data/site";
 import { SectionHeading } from "@/components/Reveal";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact – Pavan Kumar Seethamsetty" },
       { name: "description", content: "Get in touch with Pavan Kumar Seethamsetty about Data, AI and enterprise HR systems." },
       { property: "og:title", content: "Contact – Pavan Kumar Seethamsetty" },
-      { property: "og:description", content: "Reach out via the contact form, phone or email." },
+      { property: "og:description", content: "Reach out via the contact form, LinkedIn, phone or email." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const field = "w-full rounded-lg border border-input bg-card px-4 py-3 text-primary outline-none transition focus:border-accent focus:ring-2 focus:ring-ring/30";
+const cardLink = "card-lift flex items-center gap-3 rounded-xl border border-border bg-card p-4 font-medium text-primary";
 
 function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -31,12 +32,20 @@ function ContactPage() {
   return (
     <section className="mx-auto grid max-w-5xl gap-12 px-5 py-16 md:grid-cols-[2fr_3fr]">
       <div className="animate-fade-up">
-        <SectionHeading eyebrow="Say hello" title="Contact" intro="I'd love to hear from recruiters, faculty and fellow data enthusiasts." />
+        <SectionHeading eyebrow="Say hello" title="Contact" intro="I'd love to hear from recruiters, faculty and fellow data enthusiasts. LinkedIn is the quickest way to connect." />
         <div className="space-y-3">
-          <a href="tel:+13462191083" className="card-lift flex items-center gap-3 rounded-xl border border-border bg-card p-4 font-medium text-primary">
+          <a href={site.linkedin} target="_blank" rel="noreferrer" className={cardLink}>
+            <Linkedin className="h-5 w-5 text-accent-strong" /> Connect on LinkedIn
+          </a>
+          {site.resumeUrl && (
+            <a href={site.resumeUrl} target="_blank" rel="noreferrer" className={cardLink}>
+              <FileDown className="h-5 w-5 text-accent-strong" /> Download my CV
+            </a>
+          )}
+          <a href="tel:+13462191083" className={cardLink}>
             <Phone className="h-5 w-5 text-accent-strong" /> +1 (346) 219-1083
           </a>
-          <a href={`mailto:${site.email}`} className="card-lift flex items-center gap-3 rounded-xl border border-border bg-card p-4 font-medium text-primary break-all">
+          <a href={`mailto:${site.email}`} className={`${cardLink} break-all`}>
             <Mail className="h-5 w-5 shrink-0 text-accent-strong" /> {site.email}
           </a>
         </div>
